@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         msg.textContent = `مرحباً ${safeUser.name} — جارٍ التحويل إلى لوحة التحكم...`;
 
         // توجيه إلى الصفحة الرئيسية بعد تسجيل الدخول
-        window.location.href = '/Main/main.html';
+        window.location.href = 'index.html';
       } else {
         msg.style.color = '#c23b3b';
         msg.textContent = data && data.message ? data.message : 'فشل في تسجيل الدخول';
