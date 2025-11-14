@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الحجوزات - Joyce Beauty Salon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/bk/bk.css">
+</head>
+<body>
+  <div class="bg-decoration"></div>
+  
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-wrapper">
+          <img src="/assets/1.jpeg" alt="Joyce Logo" class="logo" />
+        </div>
+        <div class="brand-text">
+          <h1>💅 Joyce Beauty Salon</h1>
+          <p class="tagline">نظام الحجوزات</p>
+        </div>
+      </div>
+
+      <nav class="top-actions">
+        <a href="/Main/main.html" class="icon-btn back">
+          <span>🏠</span>
+          الرئيسية
+        </a>
+        <button id="logoutBtn" class="icon-btn logout">
+          <span>🚪</span>
+          تسجيل خروج
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome-section">
+      <div class="welcome-content">
+        <h2>احجزي موعدك مع الدكتورة المناسبة 📅</h2>
+        <p class="lead">اختاري الدكتورة المطلوبة للحجز</p>
+      </div>
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar">👤</div>
+        <div class="user-details">
+          <strong id="userName">المستخدمة</strong>
+          <span id="userRole" class="role-badge">الدور</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loadingSection" class="loading-section">
+      <div class="loader"></div>
+      <p>جاري تحميل الدكاترة...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptySection" class="empty-section" style="display: none;">
+      <div class="empty-icon">👩‍⚕️</div>
+      <h3>لا توجد دكاترة متاحين</h3>
+      <p>الرجاء إضافة حسابات دكاترة من إدارة الحسابات</p>
+      <a href="/accounts/accounts.html" class="btn-primary">
+        <span>➕</span>
+        إضافة دكاترة
+      </a>
+    </div>
+
+    <!-- Doctors Grid -->
+    <section id="doctorsGrid" class="doctors-grid" style="display: none;"></section>
+
+    <footer class="page-footer">
+      <div class="footer-content">
+        <p>By Abdullah Taher</p>
+        <small>© 2025 Joyce Beauty Salon — جميع الحقوق محفوظة</small>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/bk/bk.js"></script>
+</body>
+</html>

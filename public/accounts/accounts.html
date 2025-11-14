@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>إدارة الحسابات — Joyce Salon</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="accounts.css">
+</head>
+<body>
+  <div class="bg-decoration"></div>
+  
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-wrapper">
+          <img src="/assets/1.jpeg" alt="logo" class="logo">
+        </div>
+        <div class="brand-text">
+          <h1>💅 Joyce Beauty Salon</h1>
+          <p class="subtitle">✨ إدارة الحسابات والصلاحيات</p>
+        </div>
+      </div>
+
+      <nav class="actions">
+        <a href="/Main/main.html" id="backBtn" class="btn ghost">
+          <span>⬅</span>
+          رجوع للوحة التحكم
+        </a>
+        <button id="logoutBtn" class="btn danger">
+          <span>🚪</span>
+          تسجيل خروج
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="panel create-panel">
+      <div class="panel-header">
+        <h2>✨ إنشاء حساب جديد</h2>
+        <p class="panel-desc">أضف موظفة جديدة للصالون</p>
+      </div>
+      
+      <form id="createForm" autocomplete="off">
+        <div class="form-group">
+          <label>
+            <span class="label-icon">👤</span>
+            الاسم الكامل
+          </label>
+          <input type="text" id="name" name="name" required placeholder="مثال: فاطمة أحمد">
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="label-icon">📱</span>
+            رقم الهاتف
+          </label>
+          <input type="tel" id="phone" name="phone" required placeholder="مثال: 01012345678">
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="label-icon">🔒</span>
+            كلمة المرور
+          </label>
+          <input type="password" id="password" name="password" required placeholder="أدخل كلمة مرور قوية">
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="label-icon">💼</span>
+            الوظيفة / الصلاحية
+          </label>
+          <select id="role" name="role" required>
+            <option value="">اختاري الوظيفة</option>
+            <option value="ادمن">👑 ادمن - مديرة الصالون</option>
+            <option value="محاسب">💰 محاسبة</option>
+            <option value="استقبال">💁‍♀️ موظفة استقبال</option>
+            <option value="دكتور">👩‍⚕️ دكتورة عامة</option>
+            <option value="دكتور بشرة">✨ أخصائية بشرة</option>
+            <option value="دكتور لايزر">💫 أخصائية ليزر</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">
+            <span>✨</span>
+            إنشاء الحساب
+          </button>
+          <button type="reset" class="btn ghost">
+            <span>🔄</span>
+            تفريغ النموذج
+          </button>
+        </div>
+
+        <div id="createMsg" class="msg" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="panel-header">
+        <h2>👥 قائمة موظفات الصالون</h2>
+        <p class="panel-desc">جميع الحسابات المسجلة في النظام</p>
+      </div>
+      
+      <div class="table-wrap">
+        <table id="accountsTable" class="accounts-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الاسم</th>
+              <th>رقم الهاتف</th>
+              <th>الوظيفة</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="5" class="loading-cell">
+                <div class="loader"></div>
+                <span>جارٍ تحميل البيانات...</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="listMsg" class="msg" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- نافذة تعديل -->
+  <div id="editModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-inner">
+      <button id="closeEdit" class="close">✖</button>
+      <div class="modal-header">
+        <h3>✏️ تعديل بيانات الحساب</h3>
+      </div>
+      
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        
+        <div class="form-group">
+          <label>
+            <span class="label-icon">👤</span>
+            الاسم الكامل
+          </label>
+          <input type="text" id="editName" required>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="label-icon">🔒</span>
+            كلمة المرور الجديدة
+          </label>
+          <input type="password" id="editPassword" placeholder="اتركيها فارغة إن لا تريدين تغييرها">
+          <small class="hint">* اتركي الحقل فارغاً للاحتفاظ بكلمة المرور الحالية</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">
+            <span>💾</span>
+            حفظ التعديلات
+          </button>
+          <button type="button" id="cancelEdit" class="btn ghost">
+            <span>✖</span>
+            إلغاء
+          </button>
+        </div>
+
+        <div id="editMsg" class="msg" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد الحذف -->
+  <div id="deleteModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-inner delete-modal">
+      <button id="closeDelete" class="close">✖</button>
+      <div class="modal-header">
+        <h3>🗑️ تأكيد حذف الحساب</h3>
+      </div>
+      
+      <div class="delete-content">
+        <div class="warning-icon">⚠️</div>
+        <p>هل أنت متأكدة من حذف حساب <strong id="deleteAccountName"></strong>؟</p>
+        <p class="warning-text">هذا الإجراء لا يمكن التراجع عنه!</p>
+      </div>
+
+      <div class="form-actions">
+        <button id="confirmDelete" class="btn danger">
+          <span>🗑️</span>
+          نعم، احذف الحساب
+        </button>
+        <button id="cancelDelete" class="btn ghost">
+          <span>✖</span>
+          إلغاء
+        </button>
+      </div>
+
+      <div id="deleteMsg" class="msg" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="accounts.js"></script>
+</body>
+</html>
