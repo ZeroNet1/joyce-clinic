@@ -3,13 +3,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- تحقق من تسجيل الدخول ---
   const raw = sessionStorage.getItem('jc_user');
   if (!raw) {
-    window.location.href = '/login/login.html';
+    window.location.href = '/public/login/login.html';
     return;
   }
 
   const currentUser = JSON.parse(raw);
   if (!currentUser) {
-    window.location.href = '/login/login.html';
+    window.location.href = '/public/login/login.html';
     return;
   }
 
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     logoutLink.addEventListener('click', (e) => {
       e.preventDefault();
       sessionStorage.removeItem('jc_user');
-      window.location.href = '/login/login.html';
+      window.location.href = '/public/login/login.html';
     });
   }
 
